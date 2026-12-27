@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บันทึกการดูแล พุทโท & ทำโม</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --late-bg: #fee2e2;
+      --late-text: #991b1b;
+      --neutral-bg: #f1f5f9;
+      --neutral-text: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge.late { background: var(--late-bg); color: var(--late-text); }
+    .badge.neutral { background: var(--neutral-bg); color: var(--neutral-text); }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .meta strong { color: var(--text); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .btn-danger:hover { background: #fecaca; }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    select, input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐾 บันทึกโปรแกรมดูแล พุทโท & ทำโม</h1>
+      <p>ติดตามวันที่ทำล่าสุด และคำนวณให้อัตโนมัติว่าผ่านมาแล้วกี่วัน</p>
+    </header>
+
+    <!-- การ์ดสรุป 5 รายการ -->
+    <div id="summaryGrid" class="grid"></div>
+
+    <!-- ฟอร์มบันทึกย้อนหลัง / ใส่หมายเหตุ -->
+    <div class="section">
+      <h2>➕ บันทึกรายการ (เลือกวันที่เอง / ใส่หมายเหตุ)</h2>
+      <form id="recordForm">
+        <div class="form-row">
+          <div>
+            <label for="taskSelect">รายการ</label>
+            <select id="taskSelect" required></select>
+          </div>
+          <div>
+            <label for="dateInput">วันที่ทำ</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div>
+            <label for="noteInput">หมายเหตุ (ไม่บังคับ)</label>
+            <input type="text" id="noteInput" placeholder="เช่น เปลี่ยนยกกระบะ, เติมอาหารเต็มถ้วย" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 11px;">บันทึกรายการ</button>
+      </form>
+    </div>
+
+    <!-- ประวัติการบันทึก -->
+    <div class="section">
+      <div class="toolbar">
+        <h2 style="margin: 0;">📋 ประวัติทั้งหมด</h2>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <select id="filterSelect" style="width: auto; padding: 7px 10px; font-size: 0.85rem;"></select>
+          <button type="button" class="btn-outline" onclick="exportCSV()">ส่งออก CSV</button>
+          <button type="button" class="btn-danger" onclick="clearAll()">ล้างข้อมูล</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>รายการ</th>
+              <th>ห่างจากครั้งก่อน</th>
+              <th>หมายเหตุ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TASKS = [
+      { id: "litter", name: "เปลี่ยนทรายแมว", icon: "🪨", warnDays: 10, lateDays: 14 },
+      { id: "food",   name: "เติมอาหาร",     icon: "🍖", warnDays: 2,  lateDays: 3 },
+      { id: "water",  name: "เติมน้ำ",        icon: "💧", warnDays: 2,  lateDays: 3 },
+      { id: "filter", name: "เปลี่ยนกรองน้ำแมว", icon: "🧼", warnDays: 25, lateDays: 30 },
+      { id: "mop",    name: "ถูพื้น",         icon: "🧹", warnDays: 3,  lateDays: 5 }
+    ];
+
+    const STORAGE_KEY = "cat_care_tracker_v1";
+
+    function loadLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDays(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + "T00:00:00");
+      const b = new Date(dateStrB + "T00:00:00");
+      return Math.round((a - b) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatThaiDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const months = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      return `${d} ${months[m - 1]} ${y + 543}`;
+    }
+
+    function initSelects() {
+      const taskSelect = document.getElementById("taskSelect");
+      const filterSelect = document.getElementById("filterSelect");
+
+      taskSelect.innerHTML = TASKS.map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join("");
+      filterSelect.innerHTML = `<option value="all">แสดงทุกรายการ</option>` +
+        TASKS.map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join("");
+      document.getElementById("dateInput").value = getTodayStr();
+    }
+
+    function quickLogToday(taskId) {
+      const logs = loadLogs();
+      logs.push({
+        id: Date.now() + Math.random(),
+        taskId,
+        date: getTodayStr(),
+        note: "บันทึกด่วนวันนี้"
+      });
+      saveLogs(logs);
+      render();
+    }
+
+    function deleteLog(id) {
+      if (!confirm("ต้องการลบรายการนี้ใช่ไหม?")) return;
+      const logs = loadLogs().filter(l => l.id !== id);
+      saveLogs(logs);
+      render();
+    }
+
+    function clearAll() {
+      if (!confirm("ยืนยันการล้างข้อมูลทั้งหมด? (ไม่สามารถกู้คืนได้)")) return;
+      saveLogs([]);
+      render();
+    }
+
+    function getStatusBadge(task, daysPassed) {
+      if (daysPassed === null) return { cls: "neutral", text: "ยังไม่มีบันทึก" };
+      if (daysPassed === 0) return { cls: "ok", text: "วันนี้" };
+      if (daysPassed < 0) return { cls: "neutral", text: `อีก ${Math.abs(daysPassed)} วัน` };
+      if (daysPassed >= task.lateDays) return { cls: "late", text: `ผ่านมา ${daysPassed} วัน` };
+      if (daysPassed >= task.warnDays) return { cls: "warn", text: `ผ่านมา ${daysPassed} วัน` };
+      return { cls: "ok", text: `ผ่านมา ${daysPassed} วัน` };
+    }
+
+    function renderSummary(logs) {
+      const grid = document.getElementById("summaryGrid");
+      const today = getTodayStr();
+
+      grid.innerHTML = TASKS.map(task => {
+        const taskLogs = logs
+          .filter(l => l.taskId === task.id)
+          .sort((a, b) => b.date.localeCompare(a.date));
+
+        const latest = taskLogs[0] || null;
+        const prev = taskLogs[1] || null;
+        const daysPassed = latest ? diffDays(today, latest.date) : null;
+        const badge = getStatusBadge(task, daysPassed);
+
+        let prevInfo = "";
+        if (latest && prev) {
+          const gap = diffDays(latest.date, prev.date);
+          prevInfo = `<div>รอบก่อนหน้า: <strong>${formatThaiDate(prev.date)}</strong> (ห่าง ${gap} วัน)</div>`;
+        }
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">${task.icon} ${task.name}</div>
+              <span class="badge ${badge.cls}">${badge.text}</span>
+            </div>
+            <div class="meta">
+              <div>ล่าสุด: <strong>${latest ? formatThaiDate(latest.date) : "-"}</strong></div>
+              ${prevInfo}
+            </div>
+            <div class="card-actions">
+              <button class="btn-primary" onclick="quickLogToday('${task.id}')">✓ บันทึกวันนี้</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory(logs) {
+      const filter = document.getElementById("filterSelect").value;
+      const body = document.getElementById("historyBody");
+
+      const chronological = [...logs].sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+      const lastDateByTask = {};
+      const gapMap = {};
+
+      chronological.forEach(item => {
+        if (lastDateByTask[item.taskId]) {
+          gapMap[item.id] = diffDays(item.date, lastDateByTask[item.taskId]);
+        } else {
+          gapMap[item.id] = null;
+        }
+        lastDateByTask[item.taskId] = item.date;
+      });
+
+      const filtered = [...logs]
+        .filter(l => filter === "all" || l.taskId === filter)
+        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="5" class="empty">ยังไม่มีข้อมูลการบันทึก</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(item => {
+        const task = TASKS.find(t => t.id === item.taskId);
+        const gap = gapMap[item.id];
+        const gapText = gap === null ? "ครั้งแรก" : (gap === 0 ? "วันเดียวกัน" : `ห่าง ${gap} วัน`);
+        return `
+          <tr>
+            <td>${formatThaiDate(item.date)}</td>
+            <td>${task ? `${task.icon} ${task.name}` : item.taskId}</td>
+            <td>${gapText}</td>
+            <td>${item.note || "-"}</td>
+            <td><button class="btn-danger" style="padding: 4px 8px; font-size: 0.78rem;" onclick="deleteLog(${item.id})">ลบ</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportCSV() {
+      const logs = loadLogs().sort((a, b) => b.date.localeCompare(a.date));
+      if (!logs.length) {
+        alert("ยังไม่มีข้อมูลสำหรับส่งออกครับ");
+        return;
+      }
+      let csv = "\uFEFFวันที่,รายการ,หมายเหตุ\n";
+      logs.forEach(l => {
+        const task = TASKS.find(t => t.id === l.taskId);
+        const name = task ? task.name : l.taskId;
+        const note = (l.note || "").replace(/"/g, '""');
+        csv += `"${l.date}","${name}","${note}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cat-care-log-${getTodayStr()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      const logs = loadLogs();
+      renderSummary(logs);
+      renderHistory(logs);
+    }
+
+    document.getElementById("recordForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const taskId = document.getElementById("taskSelect").value;
+      const date = document.getElementById("dateInput").value;
+      const note = document.getElementById("noteInput").value.trim();
+
+      const logs = loadLogs();
+      logs.push({ id: Date.now() + Math.random(), taskId, date, note });
+      saveLogs(logs);
+
+      document.getElementById("noteInput").value = "";
+      render();
+    });
+
+    document.getElementById("filterSelect").addEventListener("change", render);
+
+    initSelects();
+    render();
+  </script>
+</body>
+</html>
